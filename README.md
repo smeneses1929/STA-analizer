@@ -1,8 +1,17 @@
 # STA 449 F3 Analyzer
 
-A browser tool for analyzing **simultaneous thermal analysis (TG / DTG / DTA)** runs recorded on the **NETZSCH STA 449 F3** and exported from NETZSCH Proteus. It plots the curves, corrects them, finds thermal events, suggests what each event could be, and compares several samples side by side.
+A **quick viewer** for **simultaneous thermal analysis (TG / DTG / DTA)** files exported from the **NETZSCH STA 449 F3** (Proteus ASCII export). It is meant for the moments when you have the exported `.txt` files but not Proteus, Origin or any other analysis software at hand, and no installer or admin rights to get one.
 
-The whole tool is one file, `index.html`. There is nothing to install and no server. **Your data never leaves your computer**: everything runs in the browser.
+Open one HTML file in a browser, drop the files in, and you get:
+
+- the three curves plotted together;
+- a first pass at the thermal events, with a possible interpretation for each;
+- side-by-side comparison of several samples;
+- CSV export to keep working in Excel or Origin.
+
+There is nothing to install and no server. **Your data never leaves your computer**: everything runs in the browser.
+
+> **Scope.** This is a visualization and screening aid, not a validated analysis package. Event temperatures, mass changes and interpretations come from automatic, approximate algorithms and have not been benchmarked against reference materials or against NETZSCH Proteus. For quantitative results (reportable onsets, enthalpies, mass-loss steps), use the instrument software and proper calibration.
 
 ![Comparison view](docs/comparison.png)
 
@@ -12,7 +21,7 @@ The whole tool is one file, `index.html`. There is nothing to install and no ser
 
 ## Getting started
 
-1. Download `index.html` and open it in any modern browser (Chrome, Edge, Firefox, Safari).
+1. Open the tool online at **https://smeneses1929.github.io/STA-analizer/** (when GitHub Pages is enabled), or download `index.html` and open it in any modern browser (Chrome, Edge, Firefox, Safari). The downloaded file also works offline.
 2. In NETZSCH Proteus, export the curves as ASCII text (*Extras → Export data*, semicolon separator). One file per curve (TG, DTG, DTA) is the usual setup; a single file holding several columns also works.
 3. Drop the `.txt` files onto the page, or use **Load files**. Files belonging to the same run are grouped automatically from their header (`#FILE`, `#SAMPLE`, `#DATE/TIME`, `#SEGMENT`).
 4. To explore the tool without your own data, click **Synthetic examples**.
@@ -127,3 +136,9 @@ Every detection parameter can be changed under **Detection settings**:
 - Export with a 1–2 °C step. At 5 °C, narrow events get flattened, sometimes into a single point.
 - Run a **blank** (empty crucible, same program) to correct buoyancy. Without it, the apparent gain of the first ~200 °C hides small mass changes.
 - When comparing samples, use similar masses in the same crucible type. The depth of a powder bed changes how much air reaches it, and with it the oxidation.
+
+## License and trademarks
+
+Released under the [MIT License](LICENSE). Use it, modify it and share it freely.
+
+This is an independent project. It is not affiliated with, endorsed by or supported by NETZSCH-Gerätebau GmbH. NETZSCH, STA 449 F3 and Proteus are trademarks of their respective owners and are named here only to describe the file format the tool reads.
